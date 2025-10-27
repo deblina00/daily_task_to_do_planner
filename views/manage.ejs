@@ -1,0 +1,15 @@
+<%- include('partials/header', { title: 'Manage' }) %>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow">
+  <h2 class="text-xl font-semibold mb-4">Manage Categories & Labels</h2>
+
+  <div class="flex gap-3 mb-4">
+    <a href="/manage/categories" class="px-4 py-2 border rounded">Categories</a>
+    <a href="/manage/labels" class="px-4 py-2 border rounded">Labels</a>
+    <a href="/dashboard" class="px-4 py-2 bg-indigo-600 text-white rounded">Back to Dashboard</a>
+  </div>
+
+  <p class="text-sm text-gray-600 dark:text-gray-300">Choose a section to manage categories or labels.</p>
+</div>
+
+<%- include('partials/footer') %>

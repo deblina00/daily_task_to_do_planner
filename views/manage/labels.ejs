@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'Labels' }) %>
+
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+  <h2 class="text-xl font-semibold mb-4">Labels</h2>
+
+  <form id="labelForm" class="flex gap-2 mb-4">
+    <input
+      name="name"
+      placeholder="Label name"
+      class="border p-2 rounded flex-1 bg-transparent"
+      required
+    />
+    <button class="px-4 py-2 bg-indigo-600 text-white rounded">Add</button>
+  </form>
+
+  <ul id="labelList" class="space-y-2"></ul>
+</div>
+
+<script src="/js/manage.js"></script>
+<%- include('../partials/footer') %>

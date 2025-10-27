@@ -1,0 +1,27 @@
+const mongoose = require("mongoose");
+
+const taskSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    title: String,
+    description: String,
+    priority: { type: String, enum: ["Low", "Medium", "High"], default: "Low" },
+    dueDate: Date,
+    status: {
+      type: String,
+      enum: ["Pending", "Completed"],
+      default: "Pending",
+    },
+    completedAt: Date,
+    categoryId: { type: mongoose.Schema.Types.ObjectId, ref: "Category" },
+    labels: [{ type: mongoose.Schema.Types.ObjectId, ref: "Label" }],
+    order: { type: Number, default: 0 },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Task", taskSchema);

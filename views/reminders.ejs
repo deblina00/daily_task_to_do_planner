@@ -1,0 +1,31 @@
+<%- include('partials/header', { title: 'Reminders' }) %>
+
+<div class="flex items-center justify-between mb-4">
+  <h2 class="text-2xl font-bold">⏰ Reminders</h2>
+  <button id="addReminderBtn" class="px-3 py-1 bg-indigo-600 text-white rounded">+ Add</button>
+</div>
+
+<div id="reminderList" class="space-y-3"></div>
+
+<!-- modal simple (reuse task modal for task reference) -->
+<div id="reminderModal" class="fixed inset-0 hidden items-center justify-center bg-black/50">
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl w-full max-w-md">
+    <h3 class="text-lg font-semibold mb-3">Add Reminder</h3>
+    <form id="reminderForm" class="space-y-3">
+      <input name="taskId" placeholder="Task ID" class="w-full border p-2 rounded bg-transparent" required>
+      <select name="type" class="w-full border p-2 rounded bg-transparent">
+        <option value="once">Once</option>
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+      </select>
+      <input type="datetime-local" name="time" class="w-full border p-2 rounded bg-transparent" required>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelReminderBtn" class="px-3 py-1 border rounded">Cancel</button>
+        <button class="px-3 py-1 bg-indigo-600 text-white rounded">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/reminders.js"></script>
+<%- include('partials/footer') %>

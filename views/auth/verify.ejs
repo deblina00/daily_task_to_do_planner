@@ -1,0 +1,30 @@
+<%- include('partials/header', { title: 'Email Verification' }) %>
+
+<section class="max-w-md mx-auto bg-white dark:bg-gray-800 p-6 rounded-xl shadow text-center">
+  <h2 class="text-xl font-semibold mb-3">Email Verification</h2>
+  <p id="message" class="text-sm text-gray-600 dark:text-gray-300">Verifying your email...</p>
+</section>
+
+<script>
+  const verifyToken = "<%= token %>";
+  (async function() {
+    try {
+      const res = await fetch(`/api/users/verify/${verifyToken}`);
+      let message;
+      if (res.headers.get('content-type')?.includes('application/json')) {
+        const data = await res.json();
+        message = data.message || JSON.stringify(data);
+      } else {
+        message = await res.text();
+      }
+      document.getElementById('message').innerText = message;
+      if (message.toLowerCase().includes('success')) {
+        setTimeout(()=> window.location.href = '/login', 2500);
+      }
+    } catch (err) {
+      document.getElementById('message').innerText = 'Verification failed. Try again later.';
+    }
+  })();
+</script>
+
+<%- include('partials/footer') %>

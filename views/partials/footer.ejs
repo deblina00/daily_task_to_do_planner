@@ -1,0 +1,51 @@
+      </main> <!-- CLOSE MAIN properly -->
+
+      <footer class="bg-gray-100 dark:bg-gray-800 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+        <p>&copy; <%= new Date().getFullYear() %> Daily Task Planner. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <script>
+      window.APP = window.APP || {};
+      window.APP.token = localStorage.getItem("token") || null;
+
+      // Build navigation links dynamically
+      (function initNav() {
+        const nav = document.getElementById("navLinks");
+        if (!nav) return;
+        const token = window.APP.token;
+        if (token) {
+          nav.innerHTML = `
+            <a href="/" class="hover:underline">Home</a>
+            <a href="/dashboard" class="hover:underline">Dashboard</a>
+            <a href="/manage" class="hover:underline">Manage</a>
+            <a href="/reminders" class="hover:underline">Reminders</a>
+            <a href="/reports" class="hover:underline">Reports</a>
+            <a href="/profile" class="hover:underline">Profile</a>
+            <a href="#" id="navLogout" class="text-red-200 hover:underline">Logout</a>`;
+          document.getElementById("navLogout").addEventListener("click", () => {
+            localStorage.removeItem("token");
+            window.location.href = "/";
+          });
+        } else {
+          nav.innerHTML = `
+            <a href="/" class="hover:underline">Home</a>
+            <a href="/login" class="hover:underline">Login</a>
+            <a href="/signup" class="hover:underline">Signup</a>`;
+        }
+      })();
+
+      // Dark Mode toggle
+      (function darkMode() {
+        const btn = document.getElementById("darkToggle");
+        const html = document.documentElement;
+        const stored = localStorage.getItem("dtp_dark");
+        if (stored === "1") html.classList.add("dark");
+        btn.addEventListener("click", () => {
+          html.classList.toggle("dark");
+          localStorage.setItem("dtp_dark", html.classList.contains("dark") ? "1" : "0");
+        });
+      })();
+    </script>
+  </body>
+</html>
